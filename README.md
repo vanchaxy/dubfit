@@ -110,5 +110,7 @@ contains no film, series or dub material.
 
 ## Licence
 
-[GNU AGPL-3.0](LICENSE). Third-party parts keep their own licences: see
+[GNU AGPL-3.0](LICENSE), with an
+[exception for UnRAR](THIRD-PARTY-NOTICES.md#unrar-exception), which the app uses
+to unpack one of its tools. Third-party parts keep their own licences: see
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

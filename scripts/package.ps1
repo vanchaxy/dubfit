@@ -103,7 +103,8 @@ Dub Fitter $Version
   licenses\        licences of bundled third-party code and fonts
 
 Source and documentation: https://github.com/vanchaxy/dubfit
-Licence: GNU AGPL-3.0 (LICENSE.txt)
+Licence: GNU AGPL-3.0 (LICENSE.txt), with an exception for UnRAR
+(THIRD-PARTY-NOTICES.md)
 "@
 
 $zip = "DubFitter-$Version-windows-x64.zip"

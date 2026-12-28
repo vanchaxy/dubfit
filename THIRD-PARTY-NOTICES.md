@@ -12,6 +12,20 @@ includes or builds on the following third-party work, under its own licences.
 | [IBM Plex Sans](https://github.com/IBM/plex) | bundled into the GUI | SIL OFL 1.1 (`ui/public/licenses`; `licenses\fonts` in the release zip) |
 | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | bundled into the GUI | SIL OFL 1.1 (`ui/public/licenses`; `licenses\fonts` in the release zip) |
 
+## UnRAR exception
+
+Additional permission under GNU AGPL version 3 section 7:
+
+> If you modify Dub Fitter, or any covered work, by linking or combining it with
+> the UnRAR source code by Alexander Roshal (or a modified version of it),
+> containing parts covered by the terms of the UnRAR licence, the licensors of
+> Dub Fitter grant you additional permission to convey the resulting work.
+> Corresponding Source for a non-source form of such a combination shall include
+> the source code for the parts of UnRAR used as well as that of the covered
+> work.
+
+## Other packages and tools
+
 The Rust crates and npm packages are listed, with exact versions, in
 `Cargo.lock` and `ui/package-lock.json`; each carries its own licence. The
 release zip has their licence texts, and the one of Microsoft's WebView2 loader
