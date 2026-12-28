@@ -1,0 +1,21 @@
+[package]
+name = "qc"
+description = "Output verification: final sync, integrity, continuity, splice transients, join loudness, duration, budget"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+bitstream.workspace = true
+edl.workspace = true
+patch.workspace = true
+realfft.workspace = true
+render.workspace = true
+serde.workspace = true
+sync.workspace = true
+
+[lints]
+workspace = true

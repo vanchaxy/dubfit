@@ -1,0 +1,15 @@
+[package]
+name = "testkit"
+description = "Test support: fixtures, dev tools, work folders and a local HTTP server (dev-dependency only)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+tools.workspace = true
+
+[lints]
+workspace = true

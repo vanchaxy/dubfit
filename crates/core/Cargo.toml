@@ -1,0 +1,51 @@
+[package]
+name = "dubfit-core"
+description = "core::Api: the one facade the CLI, the MCP server and the GUI drive"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+# Not `core`: that would shadow Rust's own `core` crate.
+name = "dubfit_core"
+
+[dependencies]
+tracing.workspace = true
+applog.workspace = true
+rusqlite.workspace = true
+ads.workspace = true
+anyhow.workspace = true
+bitstream.workspace = true
+edl.workspace = true
+encode.workspace = true
+fps.workspace = true
+jobs.workspace = true
+mux.workspace = true
+patch.workspace = true
+pcm.workspace = true
+realfft.workspace = true
+im.workspace = true
+probe.workspace = true
+project.workspace = true
+qc.workspace = true
+render.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subs.workspace = true
+sync.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time"] }
+tools.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+testkit.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+
+[lints]
+workspace = true

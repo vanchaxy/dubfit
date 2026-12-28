@@ -1,0 +1,20 @@
+[package]
+name = "patch"
+description = "Gap fill: channel matching, STFT gain estimation, quiet-point snapping, crossfades and patch PCM"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+edl.workspace = true
+pcm.workspace = true
+realfft.workspace = true
+resample.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

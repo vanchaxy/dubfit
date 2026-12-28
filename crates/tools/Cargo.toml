@@ -1,0 +1,45 @@
+[package]
+name = "tools"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Apple's installer: the CAB resource and the CAB inside its MSI (LZX).
+cab = "0.6"
+hex.workspace = true
+# Apple's installer: the MSI's File and Media tables and its streams.
+msi = "0.11"
+serde.workspace = true
+serde_json.workspace = true
+sevenz-rust2 = { version = "0.25", default-features = false, features = ["util"] }
+sha2.workspace = true
+thiserror.workspace = true
+toml = "1.2"
+tracing.workspace = true
+# RAR (eac3to's archive): the RAR authors' UnRAR source, built in-process.
+unrar = "0.5"
+ureq = "3.5"
+zip = { version = "9.8", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+# The secret store (Windows Credential Manager).
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials", "Win32_System_Memory"] }
+
+# The workspace forbids unsafe code. The crate needs it only for the
+# Credential Manager calls (`src/secrets.rs`, Windows only), so it denies
+# unsafe crate-wide and allows it in that one module.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[dev-dependencies]
+testkit.workspace = true
+# `compress` only builds the test archive in `tests/installer.rs`.
+sevenz-rust2 = { version = "0.25", default-features = false, features = ["compress", "util"] }
+tempfile.workspace = true

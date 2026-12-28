@@ -1,0 +1,57 @@
+[package]
+name = "desktop"
+description = "Dub Fitter GUI (dubfit-gui; Tauri 2 + WebView2): the web front end in ui/ over core::Api through the MCP tool surface; hosts the MCP HTTP server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "dubfit_desktop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dubfit-gui"
+path = "src/main.rs"
+
+[dependencies]
+tracing.workspace = true
+applog.workspace = true
+tools.workspace = true
+anyhow.workspace = true
+dubfit-core.workspace = true
+jobs.workspace = true
+mcp.workspace = true
+playback.workspace = true
+project.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "sync", "time"] }
+
+# The webview app is Windows-only (WebView2); elsewhere the crate builds only
+# the platform-neutral bridge, so its tests run without webkit2gtk.
+[target.'cfg(windows)'.dependencies]
+playback = { workspace = true, features = ["cpal"] }
+libloading = "0.8"
+tauri = { version = "2", default-features = false, features = ["wry", "common-controls-v6", "compression", "custom-protocol"] }
+rfd = "0.18"
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging"] }
+base64 = "0.22"
+
+[target.'cfg(windows)'.build-dependencies]
+tauri-build = { version = "2", default-features = false }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# The workspace forbids unsafe code. The app needs it only for the WebView2
+# DevTools call that takes the smoke-test screenshots (`src/win/shot.rs`),
+# so it denies unsafe crate-wide and allows it in that one module.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

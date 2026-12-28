@@ -1,0 +1,29 @@
+[package]
+name = "pcm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+bytemuck = "1.25"
+hex.workspace = true
+memmap2 = "0.9"
+serde.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tools.workspace = true
+
+# The workspace forbids unsafe code. This crate needs exactly one `unsafe`
+# call (memory-mapping a cache file), so it denies unsafe instead and allows
+# it at that single site (`mmap.rs`).
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[dev-dependencies]
+tempfile.workspace = true

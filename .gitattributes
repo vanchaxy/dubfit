@@ -1,0 +1,9 @@
+# The same bytes on every system: ad.txt is embedded into the app and its
+# text is part of the classifier's cache key.
+* text=auto eol=lf
+*.rar binary
+*.sup binary
+*.ico binary
+*.png binary
+# Fixtures with deliberate line endings.
+/testdata/subs/** -text

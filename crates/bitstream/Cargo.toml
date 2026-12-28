@@ -1,0 +1,22 @@
+[package]
+name = "bitstream"
+description = "Lossless frame-level parsing, indexing and splicing of AC3, E-AC3, DTS(-HD) and AAC (ADTS) elementary streams"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+
+[lints]
+workspace = true
+
+[[example]]
+name = "bitstream-dump"
+path = "examples/bitstream-dump.rs"

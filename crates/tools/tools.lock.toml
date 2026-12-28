@@ -1,0 +1,245 @@
+# Dub Fitter — the download table: one [[tool]] per package folder under
+# `tools\<name>\`. Every URL is the project's own release location.
+#
+#   archive       zip | 7z | rar | file (a bare executable) | user_supplied
+#   strip_prefix  folder inside the archive whose contents become tools\<name>\
+#                 (when it is not in the archive, the shallowest folder that
+#                 holds every file of `files` is used)
+#   files         must exist after extraction (relative to tools\<name>\)
+#   remove        deleted after extraction
+#   sha256        SHA-256 of the download, copied from upstream. Never fill in
+#                 a hash that was not taken from upstream, except where
+#                 upstream publishes none and it was computed from the
+#                 downloaded file (eac3to's mirror): then `sha256_source`
+#                 says so, with the date. A checksum or size is pinned only
+#                 where the URL names the version; a "latest" link (Apple's
+#                 installer) is never pinned.
+#   sha1          SHA-1 copied from upstream, when that is all it publishes
+#   verify        sha256 (default when sha256 is set) | sha1 | size: the exact
+#                 byte count, when upstream publishes no checksum. The archive's
+#                 own CRCs and the version probe are checked in every case.
+#   *_source      where the value came from
+#   github, asset the repository and release asset pattern for the update
+#                 check (`{version}` = the release tag without a leading v,
+#                 `*` = any text)
+#   keep          files or folders carried over from the previous install
+#                 (qaac's Apple DLLs)
+#   resolve_page, resolve_pattern
+#                 a page holding the real link (a token in it): the page is
+#                 read and the first link matching the pattern (`*` = URL
+#                 characters) downloaded; `url` is the fallback
+#   [tool.apple_dlls]  qaac: Apple's installer the CoreAudio DLLs come from
+#   download_page, instructions  for packages the app can't download
+#
+# Hashes and sizes were read on 2026-11-24/26/28 from mkvtoolnix's
+# sha256sums.txt, the `digest` and `size` GitHub reports for release assets,
+# SourceForge's file list (sox) and mediaarea.net's Content-Length (MediaInfo).
+
+schema = 1
+
+[[tool]]
+name = "ffmpeg"
+version = "9.1"
+url = "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build.7z"
+homepage = "https://www.gyan.dev/ffmpeg/builds/"
+sha256 = "1a86f2c8b51b4990ae9a0b0f8bd4f345f5c79389d293ac3fda128a58ec507b16"
+sha256_source = "GitHub release asset digest (GyanD/codexffmpeg 9.1)"
+size = 75452955
+archive = "7z"
+strip_prefix = "ffmpeg-9.1-full_build/bin"
+files = ["ffmpeg.exe", "ffprobe.exe"]
+license = "GPL-3.0-or-later"
+github = "GyanD/codexffmpeg"
+asset = "ffmpeg-{version}-full_build.7z"
+
+[[tool]]
+name = "mkvtoolnix"
+version = "104.0"
+url = "https://mkvtoolnix.download/windows/releases/104.0/mkvtoolnix-64-bit-104.0.7z"
+homepage = "https://mkvtoolnix.download/"
+sha256 = "4d14b615819d2e106893d68114e45f7bbe8092dcb4c7c3599a0c0a52313321a9"
+sha256_source = "https://mkvtoolnix.download/windows/releases/104.0/sha256sums.txt"
+size = 31729854
+archive = "7z"
+strip_prefix = "mkvtoolnix"
+files = ["mkvmerge.exe", "mkvextract.exe", "mkvpropedit.exe"]
+license = "GPL-2.0-only"
+
+[[tool]]
+name = "mediainfo"
+version = "26.10"
+url = "https://mediaarea.net/download/binary/mediainfo/26.10/MediaInfo_CLI_26.10_Windows_x64.zip"
+homepage = "https://mediaarea.net/en/MediaInfo/Download/Windows"
+# mediaarea.net publishes no checksum: verified by its exact size.
+verify = "size"
+size = 4186111
+size_source = "Content-Length from mediaarea.net, 2026-11-28"
+archive = "zip"
+strip_prefix = ""
+files = ["MediaInfo.exe"]
+license = "BSD-2-Clause"
+optional = true
+
+[[tool]]
+name = "eac3to"
+version = "4.03"
+# eac3to's developer page (rationalqm.us) answers HTTP 403 to automated
+# requests, so the download source is VideoHelp, which has carried eac3to
+# for years. Its download page holds the file link with a token (`?r=…`), so
+# the page is read first and the link taken from it; the token-free link is
+# the fallback. VideoHelp publishes no checksum: the size and SHA-256 are of
+# the file it served on 2026-11-28 (RAR 5, 44 entries at the root, changelog
+# starting "v4.03").
+url = "https://www.videohelp.com/download/eac3to_4.03.rar"
+resolve_page = "https://www.videohelp.com/software?d=eac3to_4.03.rar"
+resolve_pattern = "https://www.videohelp.com/download/eac3to_4.03.rar?r=*"
+homepage = "https://www.rationalqm.us/eac3to/"
+download_page = "https://www.videohelp.com/software/eac3to"
+sha256 = "b79e10beaa3380e806cfa31cbb7766e0b778e9a85b196283b3334e6f79fd376b"
+sha256_source = "computed from the file VideoHelp served on 2026-11-28 (no published checksum)"
+size = 3004033
+archive = "rar"
+strip_prefix = ""
+files = ["eac3to.exe"]
+remove = ["error.wav", "success.wav"]
+license = "freeware"
+
+[[tool]]
+name = "deew"
+version = "5.7.2"
+url = "https://github.com/pcrlnd/deew/releases/download/5.7.2/deew.exe"
+homepage = "https://github.com/pcrlnd/deew"
+sha256 = "61c077dfe19c1c85c647af0505482f78a35abef7388f3f25e1c606e741e5c588"
+sha256_source = "GitHub release asset digest (pcrlnd/deew 5.7.2)"
+size = 5526016
+archive = "file"
+files = ["deew.exe"]
+license = "MIT"
+github = "pcrlnd/deew"
+asset = "deew.exe"
+notes = "deew looks for ffmpeg, ffprobe, the `dee` folder, dee_shim and truehdd next to deew.exe; the app links them into tools\\deew\\ and writes its config.toml (Tools::prepare_deew)."
+
+[[tool]]
+name = "dee"
+version = "6.7"
+url = ""
+homepage = "https://professional.dolby.com/"
+download_page = "https://professional.dolby.com/"
+instructions = "DEE is licensed by Dolby and can't be downloaded for you. Get Dolby Encoding Engine 6.7 under your Dolby licence, then choose its folder (the one with dee_ddp_encoder.exe), or copy that folder to tools\\dee\\."
+archive = "user_supplied"
+files = ["dee_ddp_encoder.exe", "dee_dthd_encoder.exe"]
+license = "Dolby proprietary (user licence)"
+notes = "Cannot be downloaded (Dolby licence). The user points the app at their DEE 6.7 folder (per-codec CLIs: dee_ddp_encoder.exe, dee_dthd_encoder.exe, …)."
+
+[[tool]]
+name = "dee_shim"
+version = "0.5.0"
+url = "https://github.com/truehdd/dee-shim/releases/download/v0.5.0/dee-shim-0.5.0-6a82dad-windows-x86_64.zip"
+homepage = "https://github.com/truehdd/dee-shim"
+sha256 = "92483e1617822eb08c4d95b002fb829267ba07dc4f7843d823caa7b3b6b818e1"
+sha256_source = "GitHub release asset digest (truehdd/dee-shim v0.5.0)"
+size = 1080789
+archive = "zip"
+strip_prefix = "dee-shim-0.5.0-6a82dad-windows-x86_64"
+files = ["dee_shim.exe"]
+license = "see LICENSE in the archive"
+optional = true
+github = "truehdd/dee-shim"
+asset = "dee-shim-{version}-*-windows-x86_64.zip"
+notes = "Needed by deew for TrueHD with DRC none (DEE's TrueHD encoder has no `none` preset), 96 kHz TrueHD, 5.0 DD/DDP and 7.1 DDP (standard profile)."
+
+[[tool]]
+name = "truehdd"
+version = "0.6.3"
+url = "https://github.com/truehdd/truehdd/releases/download/0.6.3/truehdd-0.6.3-x86_64-pc-windows-msvc.zip"
+homepage = "https://github.com/truehdd/truehdd"
+sha256 = "34657a2c7d97779badc123929ee9ad055ef09366857d67eb40289948fbd0d555"
+sha256_source = "GitHub release asset digest (truehdd/truehdd 0.6.3)"
+size = 1366640
+archive = "zip"
+strip_prefix = ""
+files = ["truehdd.exe"]
+license = "see LICENSE in the archive"
+optional = true
+github = "truehdd/truehdd"
+asset = "truehdd-{version}-x86_64-pc-windows-msvc.zip"
+notes = "Used by deew for TrueHD Atmos sources only."
+
+[[tool]]
+name = "mpv"
+version = "20261111"
+url = "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261111/mpv-dev-x86_64-20261111-git-bcde6b93cc.7z"
+homepage = "https://mpv.io/installation/"
+sha256 = "273c079b11ea5575822f972756f4c9a71149a5c10130353abeb8586738938452"
+sha256_source = "GitHub release asset digest (shinchiro/mpv-winbuild-cmake 20261111)"
+size = 31776374
+archive = "7z"
+strip_prefix = ""
+files = ["libmpv-2.dll"]
+license = "GPL-2.0-or-later"
+optional = true
+github = "shinchiro/mpv-winbuild-cmake"
+asset = "mpv-dev-x86_64-{version}-git-*.7z"
+
+[[tool]]
+name = "qaac"
+version = "3.07"
+url = "https://github.com/nu774/qaac/releases/download/v3.07/qaac_3.07.zip"
+homepage = "https://github.com/nu774/qaac"
+sha256 = "1fb3ab4aa81725e2607ac1b31afa0e13d2617ee6eb5900f5070c092f5271cbb3"
+sha256_source = "GitHub release asset digest (nu774/qaac v3.07)"
+size = 6680770
+archive = "zip"
+strip_prefix = "qaac_3.07/x64"
+files = ["qaac64.exe"]
+keep = ["QTfiles64"]
+license = "Public domain (qaac); CoreAudio DLLs from the user's Apple install"
+optional = true
+github = "nu774/qaac"
+asset = "qaac_{version}.zip"
+download_page = "https://www.apple.com/itunes/download/win64"
+instructions = "qaac needs Apple's CoreAudio DLLs, which come only inside Apple's own iTunes installer. Get Apple DLLs downloads that installer from Apple and takes out just those DLLs (nothing is installed or run); or, with iTunes installed, choose Add Apple DLLs from a folder… and pick its Apple Application Support folder (or the QTfiles64 folder made by qaac's makeportable)."
+notes = "The Apple CoreAudio DLLs go into tools\\qaac\\QTfiles64\\ (Get Apple DLLs, or Add Apple DLLs from a folder…)."
+
+# Apple's iTunes for Windows (64-bit) installer: the CoreAudio DLLs are
+# taken out of it in-process (its CABINET resource → the MSI holding them →
+# the MSI's embedded CAB); it is never run. Apple's link names no version
+# (it redirects to the current installer: secure-appldnld.apple.com, iTunes
+# 12.13.12.3 on 2026-11-28), so nothing is pinned: the download is checked by
+# its length, the installer's structure and each DLL's size in the MSI; every
+# URL on the way must be https on apple.com.
+[tool.apple_dlls]
+url = "https://www.apple.com/itunes/download/win64"
+host = "apple.com"
+
+[[tool]]
+name = "whisper"
+version = "r245.4"
+url = "https://github.com/Purfview/whisper-standalone-win/releases/download/Faster-Whisper-XXL/Faster-Whisper-XXL_r245.4_windows.7z"
+homepage = "https://github.com/Purfview/whisper-standalone-win"
+# GitHub publishes no digest for this asset (uploaded before digests
+# existed): verified by its exact size, the 7z CRCs and the files.
+verify = "size"
+size = 1424256246
+size_source = "GitHub release asset size (Purfview/whisper-standalone-win r245.4)"
+archive = "7z"
+strip_prefix = "Faster-Whisper-XXL"
+files = ["faster-whisper-xxl.exe"]
+license = "MIT"
+optional = true
+notes = "Large (1.4 GB). Models are downloaded separately."
+
+[[tool]]
+name = "sox"
+version = "14.4.2"
+url = "https://downloads.sourceforge.net/project/sox/sox/14.4.2/sox-14.4.2-win32.zip"
+homepage = "https://sox.sourceforge.net/"
+sha1 = "825b218c275687a38e96bf838dcfdd2e9bd55a25"
+sha1_source = "SourceForge file list (sox/14.4.2), 2026-11-28"
+size = 2651143
+archive = "zip"
+strip_prefix = "sox-14.4.2"
+files = ["sox.exe"]
+license = "GPL-2.0-or-later"
+optional = true
+notes = "Used only for `tempo` (pitch-preserving tempo change) in the speed/tempo split."

@@ -1,0 +1,75 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+license = "AGPL-3.0-only"
+repository = "https://github.com/vanchaxy/dubfit"
+publish = false
+
+[workspace.dependencies]
+thiserror = "2"
+anyhow = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+sha2 = "0.11"
+hex = "0.4"
+tempfile = "3"
+bitstream = { path = "crates/bitstream" }
+tools = { path = "crates/tools" }
+pcm = { path = "crates/pcm" }
+probe = { path = "crates/probe" }
+sync = { path = "crates/sync" }
+edl = { path = "crates/edl" }
+project = { path = "crates/project" }
+encode = { path = "crates/encode" }
+patch = { path = "crates/patch" }
+render = { path = "crates/render" }
+qc = { path = "crates/qc" }
+resample = { path = "crates/resample" }
+fps = { path = "crates/fps" }
+subs = { path = "crates/subs" }
+mux = { path = "crates/mux" }
+jobs = { path = "crates/jobs" }
+ads = { path = "crates/ads" }
+dubfit-core = { path = "crates/core" }
+testkit = { path = "crates/testkit" }
+mcp = { path = "crates/mcp" }
+playback = { path = "crates/playback" }
+applog = { path = "crates/applog" }
+tokio = "1.47"
+tracing = "0.1.44"
+schemars = "1.0"
+im = { version = "15.1", features = ["serde"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+rayon = "1.10"
+realfft = "3.4"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# The sync analysis (FFT, chromaprint, 48 kHz refinement) is unusably slow
+# unoptimised; keep `cargo test` in the dev profile practical.
+[profile.dev.package.sync]
+opt-level = 3
+[profile.dev.package.rustfft]
+opt-level = 3
+[profile.dev.package.realfft]
+opt-level = 3
+[profile.dev.package.rusty-chromaprint]
+opt-level = 3
+[profile.dev.package.rubato]
+opt-level = 3
+[profile.dev.package.resample]
+opt-level = 3
+[profile.dev.package.fps]
+opt-level = 3
+# LZX decoding of Apple's 200 MB installer (tools: the qaac DLLs).
+[profile.dev.package.lzxd]
+opt-level = 3

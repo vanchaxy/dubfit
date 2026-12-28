@@ -1,0 +1,29 @@
+[package]
+name = "playback"
+description = "Audio playback: the device-clocked transport (cpal or a silent clock), a mixer of any lanes (PCM, fitted results), A/B and play-together, level meters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# cpal audio output (WASAPI on Windows; ALSA/PulseAudio on Linux needs the
+# ALSA development files). Without it the transport runs on a silent
+# wall-clock output.
+cpal = ["dep:cpal"]
+
+[dependencies]
+tracing.workspace = true
+edl.workspace = true
+patch.workspace = true
+cpal = { version = "0.18", optional = true }
+
+[dev-dependencies]
+pcm.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

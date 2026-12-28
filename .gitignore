@@ -1,0 +1,40 @@
+# Build output
+/target/
+**/*.rs.bk
+
+# Tool logs and temp artifacts
+log*.txt
+*.log
+*.tmp
+*.temp
+/smoke/
+/DubFitter/
+
+# Project files, caches and render outputs created while testing
+*.dubfit
+*.dubfit-wal
+*.dubfit-shm
+*.dubfit.cache/
+*.dubseason
+*.episodes/
+*.provenance.json
+*.render.json
+*.qc.json
+
+# Local test media and tool configuration
+/testdata/media
+/dev-tools.toml
+*.local.md
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Front end (ui/): dependencies and build output
+/ui/node_modules/
+/ui/dist/
+# Tauri-generated schemas
+/crates/desktop/gen/
